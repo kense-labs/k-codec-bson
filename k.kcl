@@ -1,0 +1,10 @@
+package {
+    name = "codec_bson"
+    version = "0.1.0"
+    license = "MIT"
+}
+dependencies {}
+dev_dependencies {}
+build { entry = "codec_bson.k" output = "build" }
+test { directory = "tests" }
+verification { directory = "verification" }
