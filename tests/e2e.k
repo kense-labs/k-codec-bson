@@ -8,5 +8,8 @@ fn main() {
     for i in s.len { assert(codec_bson::read_document(s[0..i], 2, out, p) == 1 && p <= i && out.len == 6); }
     var bad = str(s); bad[39] = 49; assert(codec_bson::bson_diagnostic(codec_bson::read_document(bad, 2, out, p)) == "invalid array key" && p == 39);
     assert(codec_bson::read_document(s, 1, out, p) == 5 && out.len == 6);
+    // Binary (type 5), code-with-scope (type 15), and 4-byte UTF-8 string (type 2)
+    let ext = "\x2d\x00\x00\x00\x05a\x00\x02\x00\x00\x00\x00hi\x0fb\x00\x0f\x00\x00\x00\x02\x00\x00\x00x\x00\x05\x00\x00\x00\x00\x02c\x00\x05\x00\x00\x00\xf0\x9f\x98\x80\x00\x00";
+    var eout:  codec_bson::Element[>..] = []; assert(codec_bson::read_document(ext, 3, eout, p) == 0 && eout.len == 3);
     var other: codec_bson::Element[>..] = []; assert(codec_bson::read_document(s, 2, other, p) == 0 && other[5].bits == out[5].bits); print("E2E OK");
 }
