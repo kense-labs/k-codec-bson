@@ -2,6 +2,14 @@
 
 All notable changes to `k-codec-bson` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.3.0] - 2026-12-22
+
+### Added
+- Added `write_doc_start`, `write_doc_end`, `write_bool`, `write_null`, `write_int32`, `write_int64`, and `write_string`.
+
+### Changed
+- Eliminated temporary `fields` allocation in `read_document`, removed `str(index)` allocation in `index_key`, added ASCII fast path in `cstring`, and unrolled `little`.
+
 ## [0.2.2] - 2026-12-21
 
 ### Performance & Verification

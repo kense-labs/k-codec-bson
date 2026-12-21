@@ -11,5 +11,17 @@ fn main() {
     // Binary (type 5), code-with-scope (type 15), and 4-byte UTF-8 string (type 2)
     let ext = "\x2d\x00\x00\x00\x05a\x00\x02\x00\x00\x00\x00hi\x0fb\x00\x0f\x00\x00\x00\x02\x00\x00\x00x\x00\x05\x00\x00\x00\x00\x02c\x00\x05\x00\x00\x00\xf0\x9f\x98\x80\x00\x00";
     var eout:  codec_bson::Element[>..] = []; assert(codec_bson::read_document(ext, 3, eout, p) == 0 && eout.len == 3);
-    var other: codec_bson::Element[>..] = []; assert(codec_bson::read_document(s, 2, other, p) == 0 && other[5].bits == out[5].bits); print("E2E OK");
+    var other: codec_bson::Element[>..] = []; assert(codec_bson::read_document(s, 2, other, p) == 0 && other[5].bits == out[5].bits);
+    var doc: u8[>..] = [];
+    let st = codec_bson::write_doc_start(doc);
+    assert(codec_bson::write_int32("id", -300, doc));
+    assert(codec_bson::write_string("title", "茶", doc));
+    assert(codec_bson::write_bool("ok", true, doc));
+    assert(codec_bson::write_null("nil", doc));
+    assert(codec_bson::write_int64("big", 1099511627776, doc));
+    assert(codec_bson::write_doc_end(st, doc));
+    var dec: codec_bson::Element[>..] = [];
+    assert(codec_bson::read_document(doc, 2, dec, p) == 0 && dec.len == 5);
+    assert(dec[0].bits == 4294966996 && doc[dec[1].start..dec[1].stop] == "茶" && dec[2].bits == 1 && dec[3].kind == 10 && dec[4].bits == 1099511627776);
+    print("E2E OK");
 }

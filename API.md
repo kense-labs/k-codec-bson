@@ -3,8 +3,15 @@
 建议导入名为 `codec_bson`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-read_document(input, options) -> Result
-bson_diagnostic(error) -> Diagnostic
+read_document(s: const u8[:], limit: i64, out: Element[>..]&, offset: i64&) -> i64
+write_doc_start(out: u8[>..]&) -> i64
+write_doc_end(start: i64, out: u8[>..]&) -> bool
+write_bool(key: const u8[:], value: bool, out: u8[>..]&) -> bool
+write_null(key: const u8[:], out: u8[>..]&) -> bool
+write_int32(key: const u8[:], value: i64, out: u8[>..]&) -> bool
+write_int64(key: const u8[:], value: i64, out: u8[>..]&) -> bool
+write_string(key: const u8[:], value: const u8[:], out: u8[>..]&) -> bool
+bson_diagnostic(rc: i64) -> const u8[:]
 ```
 
 | 契约 | 含义 |

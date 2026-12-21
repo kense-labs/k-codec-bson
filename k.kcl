@@ -1,6 +1,6 @@
 package {
     name = "codec_bson"
-    version = "0.2.2"
+    version = "0.3.0"
     license = "MIT"
     edition = "2026"
     description = "K0268 K 二进制文档 (数据格式与安全 / 二进制协议)"
