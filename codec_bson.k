@@ -2,16 +2,16 @@ namespace codec_bson;
 import std;
 import .internal.text_utf8;
 struct Element { kind: i64, key: i64, end_key: i64, start: i64, stop: i64, bits: u64 = 0, depth: i64, parent: i64 }
-fn bson_diagnostic(rc: i64) -> const u8[:] { if rc == 0 { return "ok"; } if rc == 1 { return "short read"; } if rc == 2 { return "invalid length or terminator"; } if rc == 3 { return "unknown element type"; } if rc == 4 { return "invalid UTF-8"; } if rc == 5 { return "depth exceeded"; } if rc == 6 { return "invalid array key"; } return "invalid value"; }
-fn little(s: const u8[:], p: i64, width: i64) -> u64 { var v: u64 = 0; for i in width { v |= (s[p + i] as u64) << (8 * i); } return v; }
-fn length(s: const u8[:], p: i64, end: i64) -> i64 {
+inline fn bson_diagnostic(rc: i64) -> const u8[:] { if rc == 0 { return "ok"; } if rc == 1 { return "short read"; } if rc == 2 { return "invalid length or terminator"; } if rc == 3 { return "unknown element type"; } if rc == 4 { return "invalid UTF-8"; } if rc == 5 { return "depth exceeded"; } if rc == 6 { return "invalid array key"; } return "invalid value"; }
+inline fn little(s: const u8[:], p: i64, width: i64) -> u64 { var v: u64 = 0; for i in width { v |= (s[p + i] as u64) << (8 * i); } return v; }
+inline fn length(s: const u8[:], p: i64, end: i64) -> i64 {
     if end - p < 4 { return -1; } let n = little(s, p, 4); if n > 2147483647 { return -2; } return n as i64;
 }
-fn cstring(s: const u8[:], p: i64&, end: i64) -> i64 {
-    let first = p; while p < end && s[p] != 0 { p += 1; } if p == end { return 2; }
+inline fn cstring(s: const u8[:], p: i64&, end: i64) -> i64 {
+    let first = p; while p >= 0 && p < end && p < s.len && s[p] != 0 { p += 1; } if p == end { return 2; }
     if !text_utf8::valid(s[first..p]) { return 4; } p += 1; return 0;
 }
-fn string_value(s: const u8[:], p: i64&, end: i64) -> i64 {
+inline fn string_value(s: const u8[:], p: i64&, end: i64) -> i64 {
     let n = length(s, p, end); if n < 1 || n > end - p - 4 { return 2; } p += 4;
     if s[p + n - 1] != 0 { return 2; } if !text_utf8::valid(s[p..p + n - 1]) { return 4; } p += n; return 0;
 }
@@ -19,7 +19,7 @@ fn index_key(s: const u8[:], index: i64) -> bool { let want = str(index); return
 recursive fn document(s: const u8[:], p: i64&, end: i64, depth: i64, limit: i64, parent: i64, array: bool, fields: Element[>..]&) -> i64 {
     if depth >= limit { return 5; } let n = length(s, p, end); if n == -1 || n > end - p { return 1; } if n < 5 { return 2; }
     let last = p + n - 1; p += 4; var index = 0;
-    while p < last {
+    while p >= 0 && p < last && last < s.len {
         let t = s[p] as i64; p += 1; let key = p; let status = cstring(s, p, last); if status != 0 { return status; }
         if array && !index_key(s[key..p - 1], index) { p = key; return 6; } index += 1;
         let id = fields.len; fields.push(Element { kind: t, key: key, end_key: p - 1, start: p, stop: p, depth: depth, parent: parent, .. });
