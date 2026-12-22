@@ -1,19 +1,19 @@
 # 有限域契约验证
 
-- 实现提交 `dd80f788152a68e65e0e6326d6f5e6aa50f208b8`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `e9b0ad685e0027c03f75d025e8694f7ef8c57e59`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为依 https://bsonspec.org/spec.html 读取单条 BSON 文档，按先序返回键、父索引、类型、深度及值范围。支持数组、嵌套文档、代码作用域等类型的边界检查，检查数组键、文本编码和布尔值。最大深度 128，未执行代码、正则语义或 Decimal128 转换，保留重复键。
-- [独立判据及枚举](model.k) 生成 192 个观察值，期望为真的有 2 个，为假的有 190 个。
+- [独立判据及枚举](model.k) 生成 193 个观察值，期望为真的有 3 个，为假的有 190 个。
 - 输入边界为六种声明长度、四种类型、四种候选值和两种终止字节。另用 PyMongo 4.18.3 的整数、Unicode 和嵌套数组向量核对父节点、整数位值、逐前缀短读、空文档、错误数组键、深度与重放。
-- 契约文件 SHA-256 为 `467b101168f755123062c5ea4206773ed48a5d27010b54a455c2d21fde9cb673`。
+- 契约文件 SHA-256 为 `155ad12ccda7868896f6970c16314e5f96937f2019924cfb3bbd1ad4d05d246a`。
 
 ## 结果
 
 ```text
-states: 383 generated, 192 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=191 Evaluate=191
-VERDICT: PASS
 states: 385 generated, 193 distinct, 0 left on queue, depth 2
 actions (times enabled): Done=192 Evaluate=192
+VERDICT: PASS
+states: 387 generated, 194 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=193 Evaluate=193
 VERDICT: PASS
 ```
 
