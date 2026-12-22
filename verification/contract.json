@@ -1,1 +1,15 @@
-{"scope":"依 https://bsonspec.org/spec.html 读取单条 BSON 文档，按先序返回键、父索引、类型、深度及值范围。支持数组、嵌套文档、代码作用域等类型的边界检查，检查数组键、文本编码和布尔值。最大深度 128，未执行代码、正则语义或 Decimal128 转换，保留重复键。","domain":"六种声明长度、四种类型、四种候选值和两种终止字节。另用 PyMongo 4.18.3 的整数、Unicode 和嵌套数组向量核对父节点、整数位值、逐前缀短读、空文档、错误数组键、深度与重放。","mutant":["t == 8 && s[p] > 1","t == 8 && s[p] > 2"]}
+{
+  "scope": "依 https://bsonspec.org/spec.html 读取单条 BSON 文档，按先序返回键、父索引、类型、深度及值范围。支持数组、嵌套文档、代码作用域等类型的边界检查，检查数组键、文本编码和布尔值。最大深度 128，未执行代码、正则语义或 Decimal128 转换，保留重复键。",
+  "domain": "六种声明长度、四种类型、四种候选值和两种终止字节。另用 PyMongo 4.18.3 的整数、Unicode 和嵌套数组向量核对父节点、整数位值、逐前缀短读、空文档、错误数组键、深度与重放。",
+  "mutant": [
+    "t == 8 && s[p] > 1",
+    "t == 8 && s[p] > 2"
+  ],
+  "verifiedBounds": {
+    "full": 193,
+    "prefix": 192,
+    "previousFull": 192,
+    "previousSource": "dd80f788152a68e65e0e6326d6f5e6aa50f208b8",
+    "preservedRowsSha256": "d9b69549b5aa1c9803ecad9b826e5fc437e8159f6e44fd85fd9d7e50ea310a67"
+  }
+}
